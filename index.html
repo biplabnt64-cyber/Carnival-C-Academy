@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carnival Contact Center & C-Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #f0f4f8; color: #334155; line-height: 1.7; background-image: radial-gradient(#e2e8f0 1px, transparent 1px); background-size: 20px 20px; }
+    html { scroll-behavior: smooth; }
+
+    header { background: linear-gradient(135deg, #001f5c 0%, #003087 100%); color: white; padding: 25px 0; box-shadow: 0 10px 30px rgba(0,48,135,0.3); position: relative; overflow: hidden; }
+    header::before { content: ''; position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+    .header-flex { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; position: relative; z-index: 2; }
+    .header-logo { max-height: 85px; object-fit: contain; margin-right: 20px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
+    .header-text { text-align: center; flex: 1; }
+    h1 { font-size: 3.5rem; font-weight: 900; letter-spacing: 1px; text-shadow: 0 4px 10px rgba(0,0,0,0.4); background: linear-gradient(to right, #ffffff, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .tagline { font-size: 1.2rem; margin-top: 5px; font-weight: 400; color: #bfdbfe; letter-spacing: 2px; text-transform: uppercase; }
+    .developer { color: #ff4d4d; font-size: 1.3rem; font-family: 'Brush Script MT', cursive; font-weight: bold; text-align: right; min-width: 180px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+
+    .container { max-width: 1250px; margin: 0 auto; padding: 0 20px; }
+
+    .nav { background: rgba(0, 31, 92, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 12px 0; margin-bottom: 30px; position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid rgba(59,130,246,0.3); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+    .nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .nav a { color: #e2e8f0; text-decoration: none; font-weight: 600; transition: all 0.3s ease; cursor: pointer; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; padding: 8px 20px; border-radius: 50px; background: transparent; position: relative; }
+    .nav a:hover { background: rgba(255,255,255,0.1); color: #fff; box-shadow: 0 0 15px rgba(59,130,246,0.4); }
+    .nav a.active-page { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; box-shadow: 0 4px 15px rgba(59,130,246,0.5); }
+
+    .contact-section, .section { background: rgba(255,255,255,0.9); backdrop-filter: blur(8px); padding: 40px; margin: 30px 0; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,48,135,0.08); transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.5); }
+    .contact-section:hover, .section:hover { box-shadow: 0 20px 45px rgba(0,48,135,0.15); transform: translateY(-2px); }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
+    .contact-card { background: linear-gradient(145deg, #ffffff, #f1f5f9); padding: 25px 15px; border-radius: 15px; text-align: center; border: 1px solid #e2e8f0; transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275); box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative; overflow: hidden; }
+    .contact-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #003087, #60a5fa); transform: scaleX(0); transition: transform 0.4s ease; transform-origin: left; }
+    .contact-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 40px rgba(0,48,135,0.2), 0 0 10px rgba(59,130,246,0.3); border-color: #93c5fd; }
+    .contact-card:hover::before { transform: scaleX(1); }
+    .contact-card h3 { color: #1e3a8a; margin-bottom: 15px; font-size: 1.2rem; font-weight: 700; }
+    .contact-card a { display: inline-block; margin-top: 10px; padding: 10px 22px; background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; text-decoration: none; border-radius: 30px; font-weight: 600; transition: all 0.3s ease; font-size: 0.9rem; box-shadow: 0 5px 15px rgba(59,130,246,0.3); }
+    .contact-card a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(59,130,246,0.5); background: linear-gradient(135deg, #1e40af, #2563eb); }
+
+    h2 { color: #1e3a8a; border-bottom: 3px solid #3b82f6; padding-bottom: 12px; margin-bottom: 25px; font-size: 1.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; position: relative; }
+    h2::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 80px; height: 3px; background: #f97316; }
+    h3 { color: #1e3a8a; margin-top: 25px; margin-bottom: 12px; font-size: 1.2rem; font-weight: 700; }
+    h4 { color: #0f172a; margin-top: 15px; margin-bottom: 8px; font-size: 1.05rem; font-weight: 600; }
+
+    .table-responsive { overflow-x: auto; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; min-width: 600px; }
+    th, td { border: none; padding: 15px; text-align: left; }
+    th { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr { transition: all 0.2s ease; }
+    tr:nth-child(even) { background-color: #f8fafc; }
+    tr:hover { background-color: #eff6ff; transform: scale(1.01); }
+
+    .sms-box { background: linear-gradient(135deg, #f8fafc, #ffffff); border-left: 5px solid #3b82f6; padding: 20px; border-radius: 0 12px 12px 0; margin-bottom: 20px; font-size: 0.95rem; line-height: 1.8; box-shadow: 0 4px 6px rgba(0,0,0,0.02); transition: all 0.3s ease; border: 1px solid #e2e8f0; border-left: 5px solid #3b82f6; }
+    .sms-box:hover { box-shadow: 0 10px 25px rgba(59,130,246,0.1); border-left-color: #f97316; }
+
+    .tabs { display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; flex-wrap: wrap; }
+    .tab-btn { padding: 12px 30px; background: #f1f5f9; border: none; border-radius: 30px; cursor: pointer; font-weight: 700; font-size: 1rem; color: #64748b; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-family: 'Poppins', sans-serif; }
+    .tab-btn:hover { background: #e2e8f0; transform: translateY(-2px); }
+    .tab-btn.active { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; box-shadow: 0 5px 15px rgba(59,130,246,0.3); }
+    .tab-content { display: none; animation: fadeEffect 0.5s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeEffect { from {opacity:0; transform:translateY(10px);} to {opacity:1; transform:translateY(0);} }
+
+    .faq-item { margin-bottom: 15px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border: 1px solid #e2e8f0; }
+    .faq-question { width: 100%; background: linear-gradient(135deg, #f8fafc, #ffffff); border: none; padding: 18px 25px; text-align: left; font-size: 1rem; font-weight: 700; color: #1e3a8a; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease; font-family: 'Poppins', sans-serif; }
+    .faq-question:hover { background: #eff6ff; }
+    .faq-question .icon { font-size: 1.5rem; transition: transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275); font-weight: normal; color: #3b82f6; }
+    .faq-item.active .faq-question { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; }
+    .faq-item.active .faq-question .icon { transform: rotate(45deg); color: white; }
+    .faq-answer { max-height: 0; overflow: hidden; padding: 0 25px; background: white; line-height: 1.8; transition: max-height 0.4s ease-out, padding 0.4s ease-out; }
+    .faq-item.active .faq-answer { max-height: 2000px; padding: 25px; border-top: 2px solid #3b82f6; }
+
+    .process-layout { display: flex; gap: 30px; }
+    .process-main { flex: 3; }
+    .process-sidebar { flex: 1; position: sticky; top: 90px; height: fit-content; max-height: 85vh; overflow-y: auto; background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 2px solid #ef4444; }
+    .process-sidebar h3 { margin-top: 0; border-bottom: 3px solid #ef4444; padding-bottom: 12px; margin-bottom: 20px; color: #dc2626; font-weight: 800; font-size: 1.5rem; }
+    .process-sidebar h4 { color: #1e3a8a; font-size: 1.1rem; margin-bottom: 15px; margin-top: 20px; font-weight: 700; text-transform: uppercase; }
+    .sidebar-nav a { display: block; padding: 12px 18px; margin-bottom: 8px; text-decoration: none; color: #334155; border-radius: 10px; border-left: 5px solid transparent; transition: all 0.3s ease; font-weight: 600; font-size: 0.95rem; background: #f8fafc; }
+    .sidebar-nav a:hover { background: #fee2e2; color: #dc2626; border-left: 5px solid #ef4444; transform: translateX(5px); box-shadow: 0 4px 10px rgba(239,68,68,0.1); }
+
+    .process-section { background: rgba(255,255,255,0.9); backdrop-filter: blur(8px); padding: 35px; margin-bottom: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid rgba(255,255,255,0.5); transition: all 0.3s ease; }
+    .process-section:hover { box-shadow: 0 15px 40px rgba(0,48,135,0.1); }
+
+    .highlight-box { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-left: 6px solid #3b82f6; padding: 20px; margin: 20px 0; border-radius: 0 12px 12px 0; font-size: 0.95rem; box-shadow: 0 4px 6px rgba(59,130,246,0.05); }
+    .warning-box { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 6px solid #f59e0b; padding: 20px; margin: 20px 0; border-radius: 0 12px 12px 0; font-size: 0.95rem; box-shadow: 0 4px 6px rgba(245,158,11,0.05); }
+    .offer-box { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-left: 6px solid #22c55e; padding: 20px; margin: 20px 0; border-radius: 0 12px 12px 0; font-size: 0.95rem; box-shadow: 0 4px 6px rgba(34,197,94,0.05); }
+    .process-list { padding-left: 25px; margin-bottom: 15px; }
+    .process-list li { margin-bottom: 10px; position: relative; }
+
+    .zone-card { background: linear-gradient(145deg, #ffffff, #f1f5f9); padding: 25px; border-radius: 15px; border: 1px solid #e2e8f0; transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275); box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative; overflow: hidden; }
+    .zone-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #1e3a8a, #3b82f6); transform: scaleX(0); transition: transform 0.4s ease; transform-origin: left; }
+    .zone-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,48,135,0.12); border-color: #bfdbfe; }
+    .zone-card:hover::before { transform: scaleX(1); }
+    .zone-card h4 { color: #1e3a8a; margin-bottom: 15px; font-size: 1.1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; font-weight: 700; }
+    .zone-card ul { list-style: none; padding-left: 5px; }
+    .zone-card li { margin-bottom: 8px; font-size: 0.9rem; color: #64748b; position: relative; padding-left: 15px; }
+    .zone-card li::before { content: '▸'; position: absolute; left: 0; color: #3b82f6; font-weight: bold; }
+
+    .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+    .portal-card { background: linear-gradient(145deg, #ffffff, #f8fafc); padding: 30px 15px 25px; border-radius: 20px; text-align: center; border: 1px solid #e2e8f0; transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275); box-shadow: 0 10px 20px rgba(0,0,0,0.05); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .portal-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(from 0deg, transparent, #3b82f6, transparent 30%); animation: rotateBorder 4s linear infinite; opacity: 0; transition: opacity 0.3s; z-index: 0; }
+    .portal-card::after { content: ''; position: absolute; inset: 2px; background: linear-gradient(145deg, #ffffff, #f8fafc); border-radius: 18px; z-index: 1; }
+    .portal-card:hover::before { opacity: 1; }
+    .portal-card:hover { transform: translateY(-12px) scale(1.03); box-shadow: 0 25px 50px rgba(59,130,246,0.25); }
+    .portal-card .card-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+    .portal-card img { width: 65px; height: 65px; object-fit: contain; margin-bottom: 15px; transition: transform 0.4s ease; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+    .portal-card:hover img { transform: scale(1.15) rotate(5deg); }
+    .portal-card h3 { color: #1e3a8a; margin-bottom: 15px; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+    .portal-card a { display: inline-block; padding: 10px 22px; background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; text-decoration: none; border-radius: 30px; font-weight: 600; transition: all 0.3s ease; font-size: 0.85rem; box-shadow: 0 5px 15px rgba(59,130,246,0.3); }
+    .portal-card a:hover { box-shadow: 0 8px 20px rgba(59,130,246,0.5); background: linear-gradient(135deg, #1e40af, #2563eb); }
+    @keyframes rotateBorder { 100% { transform: rotate(360deg); } }
+
+    footer { background: linear-gradient(135deg, #001f5c 0%, #003087 100%); color: #94a3b8; text-align: center; padding: 40px 0; margin-top: 50px; border-top: 5px solid #3b82f6; }
+    footer p { color: #e2e8f0; font-weight: 500; letter-spacing: 1px; }
+
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; }
+    .calc-section { padding: 25px; border: 1px solid #e2e8f0; border-radius: 15px; background-color: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: all 0.3s ease; }
+    .calc-section:hover { box-shadow: 0 10px 25px rgba(0,48,135,0.1); }
+    .calc-section h3 { margin-top: 0; color: #1e3a8a; font-size: 1.2rem; border-left: 4px solid #3b82f6; padding-left: 10px; margin-bottom: 15px; }
+    .calc-label { display: block; margin-top: 15px; font-weight: 600; font-size: 0.95rem; color: #334155; }
+    .calc-input { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: border-color 0.3s; }
+    .calc-input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+    .calc-btn { width: 100%; padding: 12px; margin-top: 20px; background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; border: none; border-radius: 30px; cursor: pointer; font-size: 1rem; font-weight: 600; box-shadow: 0 5px 15px rgba(59,130,246,0.3); transition: all 0.3s ease; font-family: 'Poppins', sans-serif; }
+    .calc-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(59,130,246,0.4); background: linear-gradient(135deg, #1e40af, #2563eb); }
+    .calc-result { margin-top: 20px; padding: 20px; background: linear-gradient(135deg, #eff6ff, #dbeafe); border-left: 6px solid #3b82f6; font-weight: 600; border-radius: 0 12px 12px 0; font-size: 1rem; line-height: 1.8; box-shadow: 0 4px 6px rgba(59,130,246,0.05); }
+    .calc-result span { color: #dc2626; font-family: 'Poppins', sans-serif; font-weight: 700; }
+
+    .basic-calc .calc-display { width: 100%; font-size: 1.8rem; text-align: right; margin-bottom: 20px; background: #f8fafc; font-weight: 600; padding: 15px; border: 2px solid #e2e8f0; border-radius: 10px; }
+    .calc-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .calc-buttons button { padding: 18px 0; font-size: 1.3rem; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; cursor: pointer; transition: all 0.2s; font-weight: 600; color: #334155; font-family: 'Poppins', sans-serif; }
+    .calc-buttons button:hover { background: #eff6ff; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .calc-buttons .op-btn { background: #eff6ff; color: #1e3a8a; font-size: 1.5rem; }
+    .calc-buttons .op-btn:hover { background: #dbeafe; }
+    .calc-buttons .eq-btn { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; font-size: 1.5rem; }
+    .calc-buttons .eq-btn:hover { background: linear-gradient(135deg, #1e40af, #2563eb); }
+    .calc-buttons .clear-btn { background: #fee2e2; color: #b91c1c; font-weight: 700; }
+    .calc-buttons .clear-btn:hover { background: #fecaca; }
+
+    .team-group-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+    .team-group-card { border-radius: 15px; overflow: hidden; position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: transform 0.3s; cursor: pointer; border: 2px solid transparent; }
+    .team-group-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 15px 30px rgba(59,130,246,0.2); border-color: #3b82f6; }
+    .team-group-card img { width: 100%; height: 280px; object-fit: cover; display: block; transition: transform 0.5s; }
+    .team-group-card:hover img { transform: scale(1.05); }
+    .team-group-card .caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,31,92,0.9)); color: white; padding: 30px 20px 20px; text-align: center; font-weight: 600; font-size: 1.1rem; letter-spacing: 0.5px; }
+
+    .team-ind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+    .team-ind-card { text-align: center; background: white; padding: 30px 20px; border-radius: 20px; border: 1px solid #e2e8f0; transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275); position: relative; overflow: hidden; z-index: 1; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+    .team-ind-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #eff6ff, #dbeafe); z-index: -1; opacity: 0; transition: opacity 0.3s; }
+    .team-ind-card:hover::before { opacity: 1; }
+    .team-ind-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(59,130,246,0.2); border-color: #3b82f6; }
+    .team-ind-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #3b82f6; margin: 0 auto 15px; box-shadow: 0 8px 20px rgba(59,130,246,0.3); transition: all 0.3s; display: block; }
+    .team-ind-card:hover .team-ind-img { border-color: #f97316; transform: scale(1.08); box-shadow: 0 8px 25px rgba(249,115,22,0.4); }
+    .team-ind-card h3 { color: #1e3a8a; margin-top: 0; margin-bottom: 5px; font-size: 1.1rem; font-weight: 700; }
+    .team-ind-card .designation { color: #3b82f6; font-weight: 600; font-size: 0.9rem; margin-bottom: 0; text-transform: uppercase; }
+
+    .page-content { display: none; }
+    .page-content.active-page-content { display: block; }
+
+    @media (max-width: 900px) {
+      .process-layout { flex-direction: column; }
+      .process-sidebar { position: static; max-height: none; width: 100%; order: -1; margin-bottom: 30px; }
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 1.5rem; }
+      .header-flex { justify-content: center; text-align: center; }
+      .developer { width: 100%; text-align: center; margin-top: 15px; }
+      .nav ul { gap: 5px; }
+      .nav a { padding: 6px 12px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-flex">
+      <img src="https://z-cdn-media.chatglm.cn/files/0e89ef25-89dc-4d9e-bf41-2e8ce8f064f2.png?auth_key=1878536769-3357f9b70fcd4dad80ffe34c862c7a64-0-260bec28a7b988a418f2789d2d443980" alt="Carnival Logo" class="header-logo">
+      <div class="header-text">
+        <h1>Carnival</h1>
+        <p class="tagline">Contact Center & C-Academy</p>
+      </div>
+      <div class="developer">Developed by Biplab</div>
+    </div>
+  </header>
+
+  <div class="nav">
+    <div class="container">
+      <ul>
+        <li><a onclick="showPage('home-page', this)" class="active-page">HOME</a></li>
+        <li><a onclick="showPage('faq-page', this)">FAQ</a></li>
+        <li><a onclick="showPage('sms-page', this)">SMS</a></li>
+        <li><a onclick="showPage('sla-page', this)">SLA</a></li>
+        <li><a onclick="showPage('process-page', this)">Process</a></li>
+        <li><a onclick="showPage('offers-page', this)">Offers</a></li>
+        <li><a onclick="showPage('calc-page', this)">Calculator</a></li>
+        <li><a onclick="showPage('team-page', this)">Team Awesome</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ====================== HOME PAGE ====================== -->
+    <div id="home-page" class="page-content active-page-content">
+      <div class="contact-section">
+        <h2 style="text-align:center; border:none; margin-bottom:30px;">যোগাযোগের মাধ্যম</h2>
+        <div class="contact-grid">
+          <div class="contact-card"><h3>📞 Hotline</h3><a href="tel:09642363693">09642-363693</a></div>
+          <div class="contact-card"><h3>✉️ Email</h3><a href="mailto:info@carnival.com.bd">info@carnival.com.bd</a></div>
+          <div class="contact-card"><h3>💬 WhatsApp</h3><a href="https://wa.me/8801799990566">01799-990566</a></div>
+          <div class="contact-card"><h3>💬 Messenger</h3><a href="https://m.me/carnivalinternet">m.me/carnivalinternet</a></div>
+          <div class="contact-card"><h3>💻 Live Chat</h3><a href="https://carnival.com.bd">carnival.com.bd</a></div>
+          <div class="contact-card"><h3>📹 Visual Support</h3><a href="https://visualsupport.carnival.com.bd">Visual Support</a></div>
+          <div class="contact-card"><h3>🔐 Self Care</h3><a href="https://selfcare.carnival.com.bd/login.php">Self Care</a></div>
+        </div>
+
+        <h2>Vision & Mission</h2>
+        <h3>Our Vision</h3>
+        <p>Our vision is to provide seamless, stress-free experiences that leave clients feeling valued, supported and confident in our unwavering commitment to meeting their needs.</p>
+        <h3>Our Mission</h3>
+        <p>Our mission is to resolve client inquiries efficiently, provide timely updates when needed and ensure consistent communication to enhance satisfaction and reduce repeat calls.</p>
+      </div>
+
+      <div class="section">
+        <h2>Important Links & Portals</h2>
+        <div class="portal-grid">
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/graduation-cap.png" alt="C-Academy"><h3>C-Academy</h3><a href="https://c-academy.vercel.app/login.html" target="_blank">Open Portal</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/gmail.png" alt="Gmail"><h3>Official Gmail</h3><a href="https://mail.carnival.com.bd" target="_blank">Open Mail</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/phone.png" alt="CIP"><h3>CIP Panel</h3><a href="http://45.125.222.252/goautodial-agent/vicidial.php?relogin=YES&VD_login=agent203&VD_campaign=CARNIVAL&phone_login=8203&phone_pass=abc4321&VD_pass=abc4321" target="_blank">Open CIP</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/database.png" alt="CRM"><h3>CRM</h3><a href="https://reportpanel.carnival.com.bd/newcrm/index.php" target="_blank">Open CRM</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/ticket.png" alt="OTRS"><h3>OTRS - 1</h3><a href="http://103.218.27.149/otrs/index.pl?" target="_blank">Open OTRS</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/ticket.png" alt="OTRS"><h3>OTRS - 2</h3><a href="http://103.239.252.148/otrs/index.pl?" target="_blank">Open OTRS</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/wifi.png" alt="WiFi"><h3>WiFi Hut</h3><a href="https://reportpanel.carnival.com.bd/newcrm/core_bania_chong_status.php" target="_blank">Open Status</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/rocket.png" alt="GHL"><h3>GHL</h3><a href="https://app.gohighlevel.com/v2/location/1uz84JRV3G842gxyGB20/conversations/conversations/9WcvNhgKniutxL6QCN7t" target="_blank">Open GHL</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/movie.png" alt="Nagordola"><h3>Nagordola</h3><a href="https://nagordola.com.bd/web/#/login.html?serverid=2d03d833421144e69bd08a0bc809bfa4&url=%2Fhome.html" target="_blank">Open Nagordola</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/retro-tv.png" alt="Live TV"><h3>Live TV</h3><a href="http://10.20.30.40" target="_blank">Watch Live TV</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/receipt.png" alt="Conveyance"><h3>Conveyance Bill</h3><a href="https://bill-submission.vercel.app/login.html" target="_blank">Update Bill</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/globe.png" alt="Website"><h3>Carnival Website</h3><a href="https://carnival.com.bd/home-internet" target="_blank">Visit Website</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/open-book.png" alt="Help Guide"><h3>Help Guide</h3><a href="https://docs.google.com/spreadsheets/d/10UvJcSE5nP_xZe4AgAzZtJZGSsYpXuPLmTE7px1rdTE/edit?pli=1&gid=0#gid=0" target="_blank">Open Guide</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/color/96/bkash.png" alt="bKash"><h3>bKash Payment</h3><a href="https://merchantportal.bkash.com/login" target="_blank">Open bKash</a></div></div>
+          <div class="portal-card"><div class="card-content"><img src="https://img.icons8.com/3d-fluency/94/cash-in-hand.png" alt="Pay Bill"><h3>bKash Pay Bill</h3><a href="https://portal.bangdao-tech.com/login?redirect=%2Ftranscation%2Fdetail" target="_blank">Pay Bill</a></div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Office Locations</h2>
+        <div class="table-responsive">
+          <table style="min-width:auto;">
+            <tr><th>Office</th><th>Address</th><th>Contact</th></tr>
+            <tr><td>Dhaka (Corporate)</td><td>Uday Tower, Level 12, Gulshan Avenue</td><td>09642363693</td></tr>
+            <tr><td>Chittagong</td><td>Agrabad</td><td>01840197946</td></tr>
+            <tr><td>Comilla</td><td>Badurtola</td><td>09642363693</td></tr>
+            <tr><td>Mymensingh</td><td>Rubi Tower</td><td>01701287601</td></tr>
+            <tr><td>Sylhet</td><td>Electric Supply Road</td><td>09642009009</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================== FAQ PAGE ====================== -->
+    <div id="faq-page" class="page-content">
+      <div class="section">
+        <h2>❓ Frequently Asked Questions (FAQ)</h2>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. What are the packages that you offer? <span class="icon">+</span></button><div class="faq-answer">Please follow the Packages Tab.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Is there any hotline I can reach you over? <span class="icon">+</span></button><div class="faq-answer">Apart from hotline, we have 6 other contact options so that you can reach us easily. These are:<br><br><strong>Hotline:</strong> 09642363693<br><strong>Email:</strong> info@carnival.com.bd<br><strong>SMS:</strong> Type C [space]'6/7 digit user ID' & send SMS to +8809617-652525.<br><strong>WhatsApp:</strong> 01799990566<br><strong>Messenger:</strong> Carnival Internet FB page<br><strong>Live Chat:</strong> Website<br><strong>Visual Support Center:</strong> 09642363694</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. How long would you require to setup your connection at my home/office? <span class="icon">+</span></button><div class="faq-answer">Within our coverage areas, it takes up to 3 days to complete our entire setup and make the connection go live. (Except Rural Zone)</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Do you have BDIX connectivity & any FTP server? <span class="icon">+</span></button><div class="faq-answer">Yes, we have BDIX connectivity, And also we have the largest FTP server : nagordola.com.bd</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Will you provide real IPs? <span class="icon">+</span></button><div class="faq-answer">Yes, we do! But as real IP's are not available in abundance, there is a separate charge for this. Per real IP charge is 299 Tk. (Inc. 5% VAT) per month. Find details from Process Tab</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Do you provide router with your connection? <span class="icon">+</span></button><div class="faq-answer">Yes, we provide Wi-Fi device (routers) as per the requirement. Additional charges will apply. Check Router Prices</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. If I want to change location for my existing connection, do I need to pay extra charges? <span class="icon">+</span></button><div class="faq-answer">Yes, Location shifting charge is 1,000/- & it may take maximum 72 hours/3 days to complete the task. Find details from Process Tab</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. What is your Billing System? <span class="icon">+</span></button><div class="faq-answer">All of our home/retail connections are Pre-paid, monthly basis.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. How can I Pay? <span class="icon">+</span></button><div class="faq-answer">You can pay online via:<br>- bKash / Rocket / Nagad / UPay<br>- Cards (From Self-Care or Online Payment Link) VISA, Master, AMEX or DBBL Nexus Supported.<br>- Cash Deposit to Southeast Bank: (Dhaka & CTG area only) Not Recommended<br>- Door Step Collection (100 taka collection charge may apply)</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Is there any charge applicable? <span class="icon">+</span></button><div class="faq-answer">No additional charges for online payment (bKash, Rocket or card), but for door step bill collection 100 Taka charge will be applicable.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Do you send any notification before expiration date? or Do you send invoice? <span class="icon">+</span></button><div class="faq-answer">Our Billing Notification System is fully Automated. You will be notified via Email & SMS.<br><br><strong>1st Notification:</strong> Via Email, 5 Days prior to your billing expiration date.<br><strong>2nd Notification:</strong> Via SMS, 2 Days prior to your billing expiration date.<br><strong>3rd Notification:</strong> Via Call, At least 1 days before your billing expiration date.<br><strong>Last Notification:</strong> Via SMS, At the time of disconnection due to non payment.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Will I get any confirmation after paying bill? <span class="icon">+</span></button><div class="faq-answer">You will get a Payment Receipt invoice to your registered email after any successful payment through card/bKash. For Cash payment, you will get a Money Receipt against your payment.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Is there any option for partial payment? <span class="icon">+</span></button><div class="faq-answer">We are extremely sorry, there is no option for partial payment.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. My account is expired now, can you extend my billing date? <span class="icon">+</span></button><div class="faq-answer">Yes, we can extend your billing date (2/3 days max) as emergency. But the extended days will be adjusted after your payment. That means your billing due date will remain the same.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. I need VAT chalan (Mushak-6), can I get it? <span class="icon">+</span></button><div class="faq-answer">Yes, we can provide VAT chalan (Mushak-6) as per your request. you will get it by next 48 hours. <br><strong>Note:</strong> Raise ticket under billing queue & owner to Selim Khan</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Can I pay my bill without VAT? <span class="icon">+</span></button><div class="faq-answer"><strong>For Retail:</strong> All our package prices are including VAT, you need to pay the full amount. (Exception: those who wants to pay without VAT, Request client to send his VAT chalan Copy to us via email)<br><br><strong>For Corporate client:</strong> You need to pay as per agreement with us. for any other queries from customer, raise ticket under CFB/LISP billing & Owner Sazia Tithi</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. I can't call you every month for requesting bill collection. how can you help? <span class="icon">+</span></button><div class="faq-answer">You may pay online at your convenient time or you may send collection request via: All Contact options. However, if online payment options are not available, we can take request on this.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. I didn't get your invoice copy for payment link (SMS & Mail)? <span class="icon">+</span></button><div class="faq-answer">- Cross check User's registered email ID & phone number<br>- Request client to check Spam/Junk folders, or search by invoice@carnival.com.bd<br>- If not received then send it from CRM (Payment link Sending option)</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. I didn't get confirmation mail of payment? <span class="icon">+</span></button><div class="faq-answer"><strong>For Cash Payment:</strong> Money Receipt is the confirmation of payment.<br><br><strong>For Online payment:</strong><br>- Cross check User's registered email ID & phone number<br>- Request client to check Spam/Junk folders.<br>- If not received, create ticket under billing queue & Owner to Tanjina</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Do you have IP TV? <span class="icon">+</span></button><div class="faq-answer">As per BTRC regulations, we currently do not offer any IPTV services. But we can recommend 10.20.30.40 to watch sports.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Do you have IP Phone service? <span class="icon">+</span></button><div class="faq-answer">Yes, We offer IP Phone services.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Can I upgrade my package? <span class="icon">+</span></button><div class="faq-answer">Absolutely! We understand that your needs might change over time. You can upgrade your plan by contacting our customer support team. They will guide you through the available options and help you choose a plan that suits your requirements.</div></div>
+        <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. Can I downgrade my package? <span class="icon">+</span></button><div class="faq-answer">Yes, (See downgrade process in the Process tab)</div></div>
+      </div>
+    </div>
+
+    <!-- ====================== SMS PAGE ====================== -->
+    <div id="sms-page" class="page-content">
+      <div class="section">
+        <h2>📱 SMS & Mail Templates</h2>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="openTab(event, 'tab-121')">121 SMS</button>
+          <button class="tab-btn" onclick="openTab(event, 'tab-common')">Common SMS</button>
+          <button class="tab-btn" onclick="openTab(event, 'tab-mail')">Mail</button>
+        </div>
+        <div id="tab-121" class="tab-content active">
+          <h3>1st SMS - No response</h3><div class="sms-box">প্রিয় গ্রাহক, আপনার সাপোর্ট টিকেট এর প্রেক্ষিতে আমরা আপনাকে কল করেছিলাম, কিন্তু রেসপন্স পাওয়া যায়নি। যে কোনো সহযোগিতায় দয়া করে আমাদের হটলাইনে 09642363693 যোগাযোগ করুন। ধন্যবাদ।</div>
+          <h3>bKash PayBill from App</h3><div class="sms-box">১. bKash App থেকে Pay Bill Option এ যান<br>২. Internet Option থেকে Carnival নির্বাচন করুন<br>৩. Customer ID এবং Contact Number লিখুন<br>৪. বিলের পরিমাণ লিখুন<br>৫. এবার বিকাশ PIN প্রবেশ করুন<br>৬. পেমেন্ট সম্পন্ন করতে Press and hold to Pay Bill চাপুন<br>৭. পেমেন্ট সম্পন্ন হলে একটি Confirmation SMS পেয়ে যাবেন।</div>
+          <h3>bKash Make Payment from App</h3><div class="sms-box">১. বিকাশ app থেকে Make Payment নির্বাচন করুন<br>২. Merchant নং 01708133993 লিখুন<br>৩. বিলের পরিমাণ লিখুন<br>৪. Reference এ আপনার 6 ডিজিট Carnival ID লিখুন<br>৫. বিকাশ PIN প্রবেশ করুন<br>৬. এবার ট্যাপ/কন্ফার্ম বাটনটি চাপুন।<br>৭. পেমেন্ট সম্পন্ন হলে একটি Confirmation SMS পেয়ে যাবেন।</div>
+          <h3>bKash Payment process USSD</h3><div class="sms-box">১. যে কোনো Personal bKash Account থেকে *247# ডায়াল করুন<br>২. মেনু থেকে Payment নির্বাচন করুন<br>৩. Merchant bKash Wallet নং 01708133993 লিখুন<br>৪. বিলের পরিমাণ লিখুন<br>৫. Reference অপশনে আপনার 6 ডিজিট Carnival ID লিখুন<br>৬. এবার বিকাশ PIN প্রবেশ করুন<br>৭. পেমেন্ট সম্পন্ন হলে একটি Confirmation SMS পেয়ে যাবেন।</div>
+          <h3>Nagad PayBill from App</h3><div class="sms-box">১. Nagad App থেকে Bill Pay Option এ যান<br>২. Internet Option থেকে Carnival নির্বাচন করুন<br>৩. Customer ID প্রদান করুন<br>৪. বিলের পরিমাণ লিখুন<br>৫. এবার নগদ PIN প্রবেশ করুন<br>৬. পেমেন্ট সম্পন্ন করতে Tap and hold to Confirm চাপুন<br>৭. পেমেন্ট সম্পন্ন হলে একটি Confirmation SMS পেয়ে যাবেন।</div>
+          <h3>Nagad Payment Process USSD</h3><div class="sms-box">১. যে কোনো Personal Nagad Account থেকে *167# ডায়াল করুন<br>২. মেনু থেকে Payment নির্বাচন করুন<br>৩. Merchant Nagad Wallet নং 01700718979 লিখুন<br>৪. বিলের পরিমাণ লিখুন<br>৫. Counter No. 1 লিখুন<br>৬. Reference অপশনে আপনার 6 ডিজিট Carnival ID<br>৭. এবার নগদ PIN প্রবেশ করুন<br>৮. পেমেন্ট সম্পন্ন হলে একটি Confirmation SMS পেয়ে যাবেন।</div>
+          <h3>Rocket Payment Process USSD</h3><div class="sms-box">১. *322# ডায়াল করে রকেট মোবাইল মেনুতে যান<br>২. বিল পে নির্বাচন করুন<br>৩. Self নির্বাচন করুন<br>৪. Others নির্বাচন করুন<br>৫. বিলার আইডি: 2161 লিখুন<br>৬. বিল নম্বর: আপনার 6 ডিজিট কার্নিভাল আইডি লিখুন<br>৭. বিলের পরিমাণ প্রবেশ করুন<br>৮. এখন আপনার রকেট মেনু পিনটি প্রবেশ করুন<br>৯. পেমেন্ট সম্পন্ন হলে রকেট থেকে একটি কনফার্মেশন SMS পেয়ে যাবেন।</div>
+          <h3>Upay Payment Process</h3><div class="sms-box">১. Upay App থেকে Bill Pay Option এ যান<br>২. Internet Option থেকে Carnival নির্বাচন করুন<br>৩. ছয় সংখ্যার Customer ID লিখুন<br>৪. বিলের পরিমাণ লিখুন<br>৫. বিলের তথ্যাদি চেক করে Pay Now এ ক্লিক করুন<br>৬. এবার আপনার Upay PIN প্রবেশ করুন<br>৭. নিশ্চিত করতে Slide to Confirm এ চাপুন<br>৮. পেমেন্ট সম্পন্ন হলে একটি Confirmation SMS পেয়ে যাবেন।</div>
+          <h3>Email</h3><div class="sms-box">প্রিয় গ্রাহক, যে কোনো সহযোগিতায় আমাদের ইমেইল করুন : helpdesk@carnival.com.bd। ধন্যবাদ।</div>
+          <h3>2nd SMS - Close ticket</h3><div class="sms-box">প্রিয় গ্রাহক, আপনার অভিযোগের প্রেক্ষিতে আমরা আপনাকে কল করেছিলাম, কিন্তু রেসপন্স পাওয়া যায়নি। আপনি যদি এখনো কোনো সমস্যা পেয়ে থাকেন দয়া করে আমাদের হটলাইনে 09642363693 যোগাযোগ করুন। ধন্যবাদ।</div>
+          <h3>Nagordola link</h3><div class="sms-box">প্রিয় গ্রাহক, আপনার পছন্দের মুভি, টিভি সিরিজ ও গেমস ডাউনলোড এবং স্ট্রিমিংয়ের জন্য ভিজিট করুন : https://nagordola.com.bd/, শুধুমাত্র আপনার কার্নিভাল ইন্টারনেট সংযোগ থেকে। ধন্যবাদ।</div>
+          <h3>All Contact Options</h3><div class="sms-box">প্রিয় গ্রাহক, আমাদের সাথে যোগাযোগের মাধ্যমগুলো:<br><br>হটলাইন : 09642363693<br>ইমেইল: info@carnival.com.bd<br>হোয়াটস্যাপ এ মেসেজ করুন: 01799990566<br>ভিজ্যুয়াল সাপোর্ট: https://visualsupport.carnival.com.bd<br>এসএমএস: টাইপ করুন C একটি স্পেস দিয়ে আপনার ৬ ডিজিট এর ID এবং পাঠিয়ে দিন +8809617-652525 নম্বরে।</div>
+          <h3>Self-Care Credential</h3><div class="sms-box">প্রিয় গ্রাহক, সেলফ-কেয়ার এ লগইন করতে ভিজিট করুন: https://selfcare.carnival.com.bd/login.php<br>কার্নিভাল ID :<br>পাসওয়ার্ড:<br>https://selfcare.carnival.com.bd/login.php</div>
+          <h3>Partner's Contact Number</h3><div class="sms-box">প্রিয় গ্রাহক, আপনার এলাকায় আমাদের স্থানীয় প্রতিনিধির সাথে যোগাযোগ করতে কল করুন:<br>ধন্যবাদ।</div>
+          <h3>CFB/Corporate Contact number</h3><div class="sms-box">প্রিয় গ্রাহক, নেটওর্য়াক সম্পর্কিত যে কোনো সহযোগিতায় আমাদের নেটওয়ার্ক অপারেশন সেন্টারে যোগাযোগ করুন।<br>কল: 09642889900<br>ইমেইল: core.carnival@ssd-tech.io<br>ধন্যবাদ।</div>
+          <h3>Corporate Package Query</h3><div class="sms-box">প্রিয় গ্রাহক, আমাদের কর্পোরেট প্যাকেজ সম্পর্কে জানতে ভিজিট করুন: https://carnival.com.bd/enterprise-internet<br>ধন্যবাদ।</div>
+          <h3>Survey</h3><div class="sms-box">প্রিয় গ্রাহক, কার্নিভাল ইন্টারনেট পরিবারের সদস্য হিসেবে আমরা আপনাকে আরও ভালোভাবে জানতে চাই। নিজের সম্পর্কে শেয়ার করতে দয়া করে এই সমীক্ষায় অংশগ্রহণ করুন: https://forms.gle/TZunocASuZmCGNjs5</div>
+        </div>
+        <div id="tab-common" class="tab-content">
+          <h3>Pop down General</h3><div class="sms-box">প্রিয় গ্রাহক, কারিগরি সমস্যা জনিত কারণে সর্বোচ্চ ৪/ ২ ঘন্টার জন্য আপনার ইন্টারনেট সেবা বিঘ্নিত হতে পারে। আমরা সমস্যা সমাধানে কাজ করছি। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>Port down General</h3><div class="sms-box">প্রিয় গ্রাহক, অপটিক্যাল ফাইবার কেটে যাওয়ায় সর্বোচ্চ ৪ ঘন্টার জন্যে আপনার ইন্টারনেট সেবা বিঘ্নিত হতে পারে। আমরা সমস্যা সমাধানে কাজ করছি। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>Port Down Night</h3><div class="sms-box">প্রিয় গ্রাহক, অপটিক্যাল ফাইবার কেটে যাওয়ায় সর্বোচ্চ সকাল ১১ টা পর্যন্ত আপনার ইন্টারনেট সেবা বিঘ্নিত হতে পারে। আমরা সমস্যা সমাধানে কাজ করছি। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>Port Down 2nd SMS- Delay</h3><div class="sms-box">প্রিয় গ্রাহক, অপটিক্যাল ফাইবার কেটে যাওয়ায় আপনার ইন্টারনেট সংযোগ বিচ্ছিন্ন আছে। সমস্যাটি সমাধানে সর্বোচ্চ সকাল / রাত ১১ / সন্ধ্যা ৬ টা/দুপুর ২টা পর্যন্ত সময় প্রয়োজন হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>PDB/DESCO Fiber Cut</h3><div class="sms-box">প্রিয় গ্রাহক, PDB/ DESCO কর্তৃক জরুরী উন্নয়নমূলক কাজ চলায় আপনার এলাকায় অপটিক্যাল ফাইবার কাটা পড়েছে। সমস্যাটি সমাধানে সর্বোচ্চ সকাল / রাত ১১ টা পর্যন্ত সময় প্রয়োজন হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>DCC/DESCO Permission Delay</h3><div class="sms-box">ইলেকট্রিক পোল থেকে অপটিক্যাল ফাইবার অপসারণ এবং, পুনঃসংযোগের অনুমতি না পাওয়ায় আপনার ইন্টারনেট সেবা বিচ্ছিন্ন আছে। বিষয়টি আমাদের নিয়ন্ত্রণের বাইরে হওয়ায়, সমাধানে অপেক্ষাকৃত বেশি সময় প্রয়োজন হচ্ছে। সার্বিক অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>Slow Speed</h3><div class="sms-box">প্রিয় গ্রাহক, কারিগরি সমস্যা জনিত কারণে সর্বোচ্চ ৪/ ২/ ১ ঘন্টার জন্য ইন্টারনেটে ধীরগতির সম্মুখীন হতে পারেন। আমরা সমস্যা সমাধানে কাজ করছি। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>Up SMS</h3><div class="sms-box">প্রিয় গ্রাহক, আশা করি সমস্যাটি সমাধান হয়েছে। আপনি যদি এখনও সমস্যার সম্মুখিন হয়ে থাকেন, দয়া করে আমাদের হটলাইনে 09642363693 যোগাযোগ করুন। ধন্যবাদ।</div>
+          <h3>Up SMS Maintenance</h3><div class="sms-box">প্রিয় গ্রাহক, জরুরী কারিগরি উন্নয়নমূলক কাজটি সম্পূর্ণ হয়েছে। আপনি যদি এখনও সমস্যার সম্মুখিন হয়ে থাকেন, দয়া করে আমাদের হটলাইনে 09642363693 যোগাযোগ করুন। ধন্যবাদ।</div>
+          <h3>Maintenance: (Full Outage)</h3><div class="sms-box">প্রিয় গ্রাহক, জরুরী কারিগরি উন্নয়নমূলক কাজের কারণে আগামীকাল সকাল ৬:০০ টা থেকে ১০:৩০ পর্যন্ত আপনার ইন্টারনেট সেবা বিঘ্নিত হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>Maintenance: (Updated)</h3><div class="sms-box">প্রিয় গ্রাহক, জরুরী কারিগরি উন্নয়নমূলক কাজের কারণে আজ রাত ১২:০০ টা থেকে আগামীকাল সকাল ০৬:০০ টা পর্যন্ত আপনার ইন্টারনেট সেবা বিঘ্নিত হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>Maintenance (Partial Outage)</h3><div class="sms-box">প্রিয় গ্রাহক, জরুরী কারিগরি উন্নয়নমূলক কাজের কারণে আগামীকাল সকাল ৬:০০ টা থেকে ১০:৩০ এর মধ্যে সর্বোচ্চ ৩০ মিনিটের/১ ঘন্টার জন্য আপনার ইন্টারনেট সেবা বিঘ্নিত হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>Underground Cable maintenance</h3><div class="sms-box">প্রিয় গ্রাহক, জরুরী ভূগর্বস্থ ক্যাবল ব্যবস্থাপনা কাজের কারণে আগামীকাল সকাল ৮:০০ টা থেকে ১০:৩০ পর্যন্ত আপনার ইন্টারনেট সেবা বিঘ্নিত হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>NTTN Fiber Cut</h3><div class="sms-box">প্রিয় গ্রাহক, ভূগর্বস্থ ক্যাবল কাটা পড়ায় সর্বোচ্চ দুপুর ২ টা পর্যন্ত আপনার ইন্টারনেট সেবা বিঘ্নিত হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>Google & YT Down</h3><div class="sms-box">প্রিয় গ্রাহক, বিশ্বব্যাপী Google এবং ইউটিউব-এ কিছু কারিগরি সমস্যার কারণে, আপনার Google সম্পর্কিত সেবাগুলি কিছুটা বিঘ্নিত হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>Submarine Cable Maintenance</h3><div class="sms-box">প্রিয় গ্রাহক, সাবমেরিন ক্যাবল রক্ষণাবেক্ষণ কাজের জন্য আজ দুপুর ২টা থেকে রাত ১০টা পর্যন্ত দেশব্যাপি গ্রাহকগণ ইন্টারনেটে ধীরগতির সম্মুখীন হতে পারেন। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>Submarine Option 2</h3><div class="sms-box">সাবমেরিন ক্যাবল রক্ষণাবেক্ষণ কাজের জন্য আজ দুপুর ২টা থেকে রাত ১০টা পর্যন্ত দেশব্যাপি গ্রাহকগণ ইন্টারনেটের ধীরগতির সম্মুখীন হতে পারেন। তাই উক্ত সময়ে ধৈর্য্য ধারণের জন্য গ্রাহকগনের প্রতি সবিনয় অনুরোধ রইলো।<br><br>প্রিয় গ্রাহক, PDB কর্তৃক জরুরী কারিগরি উন্নয়নমূলক কাজের কারণে আগামীকাল সকাল ৮:০০ টা থেকে বিকাল ৫:০০ টা পর্যন্ত আপনার ইন্টারনেট সেবা বিঘ্নিত হতে পারে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>FB issue</h3><div class="sms-box">প্রিয় গ্রাহক, কারিগরি সমস্যা জনিত কারণে আপনার ফেইসবুক সম্পর্কিত সেবা কিছুটা বিঘ্নিত হতে পারে। আমরা সমস্যা সমাধানে কাজ করছি। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।<br><br>প্রিয় গ্রাহক, কারিগরি সমস্যা জনিত কারণে সর্বোচ্চ ৪ ঘন্টার জন্য আপনার ফেইসবুক সম্পর্কিত সেবা কিছুটা বিঘ্নিত হতে পারে। আমরা সমস্যা সমাধানে কাজ করছি। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>High Laser</h3><div class="sms-box">প্রিয় গ্রাহক, কারিগরি সমস্যা জনিত কারণে সর্বোচ্চ ৪ ঘন্টার জন্য আপনার ইন্টারনেট সেবা কিছুটা বিঘ্নিত হতে পারে। আমরা সমস্যা সমাধানে কাজ করছি। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+          <h3>NO ETR port down</h3><div class="sms-box">প্রিয় গ্রাহক, অপটিক্যাল ফাইবার কেটে যাওয়ায় আপনার ইন্টারনেট সংযোগ বিচ্ছিন্ন আছে। সমস্যাটি সমাধানে অপেক্ষাকৃত বেশি সময় প্রয়োজন হচ্ছে। সাময়িক এই অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।</div>
+        </div>
+        <div id="tab-mail" class="tab-content">
+          <h3>ID not found</h3><div class="sms-box">Dear Sir,<br><br>Greetings from Carnival Internet!<br><br>We are really sorry for the inconvenience. To investigate the issue, we need to know your User ID or contact number.<br><br>We are sorry that we couldn't find any user ID associated with your email ID.<br><br>Kindly let us know your User information, we will get back for a quick resolution.<br><br>Thank You<br>Regards,<br>Team CARNIVAL</div>
+          <h3>Nagordola Issue</h3><div class="sms-box">Dear Sir,<br><br>Greetings from Carnival Internet!<br><br>For unlimited download & streaming from 20K+ movies, games, and TV series, kindly visit:<br>https://nagordola.com.bd/ from your Carnival Internet connection only.<br><br>Thank You<br>Regards,<br>Team CARNIVAL</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================== SLA PAGE ====================== -->
+    <div id="sla-page" class="page-content">
+      <div class="section">
+        <h2>📋 Service Level Agreement (SLA)</h2>
+        <p style="margin-bottom:20px; padding:15px; background:linear-gradient(135deg,#eff6ff,#dbeafe); border-left:5px solid #3b82f6; border-radius:5px; font-weight:500;"><strong>নোট:</strong> Ensure you have a thorough understanding of the SLA and communicate relevant details clearly to the client as needed.</p>
+        <div class="table-responsive">
+          <table>
+            <tr><th>Queue</th><th>SLA</th><th>Department</th><th>Reason for move</th><th>Owner</th></tr>
+            <tr><td>HelpDesk</td><td>30 min</td><td>Move to Carnival Support</td><td>Call form contact center team</td><td>Contact Center</td></tr>
+            <tr><td>SMS Query</td><td>15 min</td><td>Make call by 15 mints</td><td>Call client to know the issue</td><td>Contact Center</td></tr>
+            <tr><td>Carnival Support</td><td>1 Hr</td><td>Make call to user</td><td>Call client to know the issue</td><td>Contact Center</td></tr>
+            <tr><td>Customer Support</td><td>2 Hrs</td><td>Folow up user</td><td>Call client to know the issue</td><td>Contact Center</td></tr>
+            <tr><td>Coustomer Pending</td><td>No Time</td><td>Unreachable Users</td><td>Client end dealy</td><td>Contact Center</td></tr>
+            <tr><td>Billing</td><td>48 Hrs</td><td>MFS / Cards<br>Southest Bank/BEFTN<br>Invoice Request<br>Cash Payment not Updated</td><td>Payment not updated</td><td>Tanjina Apu, Tithi Apu, Rajib, Muttakin</td></tr>
+            <tr><td>Billing Collection</td><td>48 Hrs</td><td>Billing (Dhaka-CTG)</td><td>-</td><td>Afrina</td></tr>
+            <tr><td>Refund</td><td>10 working days</td><td>Refund (Installation ticket)</td><td>-</td><td>Muttakin</td></tr>
+            <tr><td>CORE-CS-No Internet</td><td>1 Hr</td><td>Core</td><td>-</td><td>No need to make owner</td></tr>
+            <tr><td>CORE-CS-Others</td><td>4 Hrs</td><td>Core</td><td>-</td><td>No need to make owner</td></tr>
+            <tr><td>CORE-CS-Slow Speed</td><td>4 Hrs</td><td>Core</td><td>-</td><td>No need to make owner</td></tr>
+            <tr><td>CORE-CS-Specific Website</td><td>6 Hrs</td><td>Core</td><td>-</td><td>No need to make owner</td></tr>
+            <tr><td>Real IP</td><td>2 Hrs</td><td>Core</td><td>-</td><td>No need to make owner</td></tr>
+            <tr><td>Support-SDE</td><td>24 Hrs</td><td>No Internet / Slow / Router Configuration</td><td>-</td><td>Zone Wise Owner</td></tr>
+            <tr><td>Transmission</td><td>8 Hrs</td><td>Transmission</td><td>-</td><td>Zone Wise Owner</td></tr>
+            <tr><td>Installation</td><td>72 Hrs</td><td>Installation</td><td>-</td><td>Zone Wise Owner</td></tr>
+            <tr><td>Gaming Series Issue</td><td>24 Hrs</td><td>Core</td><td>-</td><td>No need to make owner</td></tr>
+            <tr><td>CFB Service Issue</td><td>4 Hrs</td><td>Core</td><td>-</td><td>No need to make owner</td></tr>
+            <tr><td>Link Shift</td><td>72 Hrs</td><td>Link Shift/Cable Relocation</td><td>-</td><td>Zone Wise Owner</td></tr>
+            <tr><td>LAN Support</td><td>48 Hrs</td><td>LAN Support</td><td>-</td><td>Abul Kalam</td></tr>
+            <tr><td>CFB/LISP Billing</td><td>-</td><td>Migration / Discontinue</td><td>-</td><td>Tithi Apu</td></tr>
+            <tr><td>CFB Core</td><td>-</td><td>CFB BW upgradation / Downgrade</td><td>-</td><td>No need to make owner</td></tr>
+            <tr><td>Devices Recovery</td><td>-</td><td>Discontinue</td><td>-</td><td>Abul Kalam</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="section">
+        <h2>🗺️ Zone Mapping & In-charge</h2>
+        <h3 style="margin-top:0;">Dhaka Region</h3>
+        <div class="contact-grid" style="margin-bottom:30px;">
+          <div class="zone-card"><h4>NOC (Ruhul Amin)</h4><ul><li>NOC</li><li>Basundhara</li><li>Baridhara</li><li>Gulshan 1 & 2</li><li>Niketon</li><li>Banani</li><li>Baridhara DOHS</li><li>Tejgaon</li><li>Satarkul</li></ul></div>
+          <div class="zone-card"><h4>Uttara (Shahbuddin)</h4><ul><li>Uttara DO</li><li>Uttara 11</li><li>Uttara 4</li><li>Uttara 14</li><li>Nikunja</li><li>Askona</li><li>UTD</li></ul></div>
+          <div class="zone-card"><h4>Dhanmondi (Hafizul Islam)</h4><ul><li>Farmgate</li><li>Dhanmondi DO</li><li>Lalmatia</li><li>Lalbag</li><li>Mohammadpur</li><li>Poribag</li><li>Kawranbazar</li><li>Dhanmondi 32</li></ul></div>
+          <div class="zone-card"><h4>Khilgoan (Raseduzzaman)</h4><ul><li>Banasree</li><li>Khilgaon</li><li>Shantinagar</li><li>Fokirapol</li><li>Gopibag</li><li>Jatrabari</li><li>Old Dhaka</li></ul></div>
+          <div class="zone-card"><h4>Mirpur (Abu Motaleb)</h4><ul><li>Mirpur DO</li><li>Mirpur 1</li><li>Mirpur 11</li><li>Rupnagar</li><li>MRP</li></ul></div>
+        </div>
+        <h3>Out of Dhaka Region</h3>
+        <div class="contact-grid">
+          <div class="zone-card"><h4>CTG (Asaduzzaman Azad)</h4><ul><li>Agrabad</li><li>Jamalkhan</li><li>Khulsi</li><li>Halishahar</li><li>Boddarhat</li><li>Oxyzen</li><li>Firozshah</li><li>New Market</li></ul></div>
+          <div class="zone-card"><h4>Comilla (Maqsudullah)</h4><ul><li>Comilla ACR A</li><li>Comilla ACR B</li><li>Comilla Policeline</li><li>Tomson Bridge</li><li>Cantonment ACR</li></ul></div>
+          <div class="zone-card"><h4>Sylhet (Shahadat Hossain)</h4><ul><li>Sylhet ACR</li><li>Sylhet ACR B</li><li>Shahporan ACR</li></ul></div>
+          <div class="zone-card"><h4>Mymensingh (Alimuzzaman)</h4><ul><li>Mymensingh Charpara</li><li>Mymensingh</li><li>Mymensing DO ACR</li></ul></div>
+          <div class="zone-card"><h4>Habiganj (Nurunnabi Tareq)</h4><ul><li>Habiganj ACR</li><li>Dhuliyakhal ACR</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================== PROCESS PAGE ====================== -->
+    <div id="process-page" class="page-content">
+      <div class="process-layout">
+        <div class="process-main">
+          <div id="proc-real-ip" class="process-section">
+            <h2>🌐 Real IP Request Guidelines</h2>
+            <div class="highlight-box"><strong>Will you provide Real IP?</strong><br>We provide Real IP addresses. However, it's important to note that Real IP addresses are limited in availability, and an additional fee applies.</div>
+            <h3>Cost & Availability</h3>
+            <ul class="process-list"><li><strong>Cost:</strong> 299 Tk. (including 5% VAT) per month.</li><li><strong>Availability:</strong> Currently available for 30 Mbps to higher packages.</li></ul>
+            <h3>For Retail Users</h3>
+            <ul class="process-list"><li><strong>Single Real IP per PPPoE ID:</strong> Each Retail user can get only one Real IP per PPPoE ID.</li><li><strong>Package Upgrade Requirement:</strong> Clients must confirm payment before forwarding to Core. Core will assign it within 2 hours.</li><li><strong>Static Real IP Limitation:</strong> Static Real IPs are not available for Retail/Home packages. Must upgrade to Corporate.</li></ul>
+            <h3>Real IP Charges</h3>
+            <ul class="process-list"><li>Within the first 10 days of billing cycle: <strong>299 Tk.</strong></li><li>After 1st 10 days but before last 10 days: <strong>200 Tk.</strong></li><li>Within the last 10 days of billing cycle: <strong>100 Tk.</strong></li><li>Next billing cycle onwards: 299 Tk.</li></ul>
+            <h3>For Corporate Clients</h3>
+            <p>If a Corporate client requests additional Real IPs, they must contact the Corporate Team directly. Alternatively, forward the request to the Corporate Team.</p>
+          </div>
+          <div id="proc-migration" class="process-section">
+            <h2>🔄 Package Migration Process</h2>
+            <h3>Package Upgrade</h3>
+            <ul class="process-list"><li><strong>Next Billing Cycle:</strong> Schedule the upgrade to take effect at the start of the next cycle.</li><li><strong>Immediate Upgrade:</strong> Calculate the price difference. The client pays this difference for the remaining period in the current cycle.</li></ul>
+            <h3>Package Downgrade</h3>
+            <h4>1. Know the Reason</h4><p>Understand the reason. Educate the client about the impact on raw/cache bandwidth and speed. If they proceed, follow guidelines below.</p>
+            <h4>2. Downgrade Policies by Location</h4>
+            <ul class="process-list"><li><strong>Dhaka, CTG, Cumilla (Regular to Regular):</strong> No charges incurred.</li><li><strong>Dhaka & CTG (Regular to BTRC):</strong> Charged the difference between installation fees.</li><li><strong>Cumilla (Regular to BTRC):</strong> Flat downgrade fee of 2000 Taka.</li></ul>
+            <h4>3. Rural Downgrade Policy</h4>
+            <ul class="process-list"><li><strong>Downgrades to 7 Mbps:</strong> Must be forwarded to Jahidul Haque Vai. (Queue: Package Downgrade, Owner: Jahidul Haque, SLA: 3 days)</li><li><strong>Downgrades Above 7 Mbps:</strong> Done directly by support team instantly.</li></ul>
+          </div>
+          <div id="proc-info-change" class="process-section">
+            <h2>📝 Ownership/Information Change</h2>
+            <h3>Scenario 1: Registered Contact</h3><p>Directly process the request as per standard guidelines.</p>
+            <h3>Scenario 2: Unregistered Contact</h3>
+            <p><strong>Ownership Change (Name Change):</strong> Must provide New owner's NID & Recent photo. Attach to ticket.</p>
+            <p><strong>Other Changes (Number, Email, MAC, Password, Shift, Refund):</strong> Must verify at least <strong>FOUR</strong> of the following:</p>
+            <ul class="process-list"><li>Registered Mobile Number</li><li>Registered Email Address</li><li>Connection Address</li><li>Last Bill Payment Date and Amount</li><li>Router MAC Address</li></ul>
+            <div class="warning-box"><strong>If Verification Fails:</strong> Inform them to contact from registered number/email, or offer to call the registered number directly for verification.</div>
+          </div>
+          <div id="proc-link-shift" class="process-section">
+            <h2>🚚 Link Shifting Policy</h2>
+            <div class="highlight-box"><strong>Standard Charge:</strong> 1,000/- Tk.<br><strong>City to City shifts (Dhaka, CTG, Cumilla):</strong> 1000 Tk.<br><strong>Rural to City:</strong> 1000 Tk.</div>
+            <h3>Free of Charge (FOC) Eligibility</h3>
+            <ul class="process-list"><li><strong>Dhaka, CTG, Cumilla:</strong> Connection used for 6+ months & No FOC shifting in last 180 days. Same building shift is FOC.</li><li><strong>Mymensingh, Sylhet, Hobigonj:</strong> Charges determined by local office.</li><li><strong>Building Solution:</strong> Package changes to regular if location changes.</li></ul>
+            <h3>Process</h3>
+            <ul class="process-list"><li>Verify authorized person. Raise "Link Shift" ticket from CRM.</li><li>Inform if FOC or Paid. Tell client to take ONU (Lost ONU = 1000/- charge).</li><li>Collect new address for ticket notes.</li><li><strong>Ticket Assignment (Dhaka/CTG/Cumilla):</strong> Move to Link Shift Queue -> Assign to Zonal In-Charge.</li><li><strong>Ticket Assignment (Mymensingh/Sylhet/Hobigonj):</strong> Move to respective Queue -> Assign to Zonal In-Charge.</li></ul>
+            <div class="warning-box">For City to Rural requests, ask the client to contact the local office.</div>
+          </div>
+          <div id="proc-lan" class="process-section">
+            <h2>🔌 LAN Support</h2>
+            <p>If a client wants to connect a secondary router/PC via UTP (CAT6) cable.</p>
+            <h3>Charges</h3>
+            <ul class="process-list"><li><strong>Client has LAN Cable:</strong> Minimum 500/- (May increase based on task).</li><li><strong>Client doesn't have Cable:</strong> 50/- per meter (Includes service charge). RJ45 Connector: 25 Tk/piece.</li></ul>
+            <h3>SLA & Payment</h3><p>Resolved within 48 hours. Payment done by client instantly after work (Retail user).</p>
+          </div>
+          <div id="proc-compensation" class="process-section">
+            <h2>🛡️ Compensation Issues</h2>
+            <h3>Eligibility</h3><p>If the client had No Internet due to fiber cut/physical support issue and we missed the SLA of 1 day (24 hours).</p>
+            <h3>Validation Process</h3>
+            <ul class="process-list"><li>Check OTRS ticket status. Calculate time from creation to resolution.</li><li>If delay is over 24 hours due to our side -> Valid. Verify client's session status in CRM.</li><li>If delay is due to client (unreachable) -> Not valid.</li></ul>
+            <div class="highlight-box">Kindly follow the Compensation Matrix based on CRM session.</div>
+          </div>
+          <div id="proc-refund" class="process-section">
+            <h2>💸 Refund Request Guidelines</h2>
+            <h3>For Existing Clients</h3><p>Verify client & transaction details. Deduct refund amount or modify date (-31 days). Create Refund Ticket with: Contact Number, Payment from Number, Refund Number, Reason, Date Modified.</p>
+            <ul class="process-list"><li><strong>City Clients:</strong> SLA: 7 working days | Owner: Muttakin vai</li><li><strong>Rural Clients:</strong> SLA: 20 calendar days | Owner: Muttakin vai</li></ul>
+            <h3>Wrong Payment by Non-User</h3><p>Create Refund Ticket from mail with proof. (SLA: 7 working days, Owner: Muttakin vai)</p>
+            <h3>For New Clients</h3><p>Add a note to the Installation Ticket. <strong>Note:</strong> 2% processing charge might be deducted.</p>
+          </div>
+          <div id="proc-payment" class="process-section">
+            <h2>💳 Payment Not Updated</h2>
+            <p>Verify Transaction ID & mobile number. Check if user paid following the right process (mentioned User ID).</p>
+            <ul class="process-list"><li><strong>Right Process:</strong> Top up from CRM -> Close ticket.</li><li><strong>Wrong Process:</strong> Top up from CRM -> Move to Billing Queue (Owner: Tanjina Ahmed).</li></ul>
+            <h3>Required Info in Ticket</h3><p>Payment Date, Amount, TRX ID, Payment from Number, Card digits (if card), Payment Snapshot.</p>
+            <h3>Balance Transfer Process (Wrong ID)</h3><p>Collect Wrong ID, Right ID, TRX ID, Date, Amount, Mobile number, Screenshot (Mandatory). Verify -> Transfer. Discard if no screenshot in Payment Issue Panel.</p>
+          </div>
+          <div id="proc-invoice" class="process-section">
+            <h2>🧾 Invoice</h2>
+            <h3>Payment Email Details</h3>
+            <ul class="process-list"><li><strong>After Payment:</strong> Sent from pay@invoice.carnival.com.bd</li><li><strong>Before Payment:</strong> Sent from invoice@carnival.com.bd</li></ul>
+            <h3>Urban Process</h3>
+            <ul class="process-list"><li><strong>Before Payment Invoice:</strong> Billing Queue → Owner: Rajib Bhai</li><li><strong>After Payment Invoice:</strong> Billing Queue → Owner: Muttakin Bhai</li></ul>
+          </div>
+          <div id="proc-discontinue" class="process-section">
+            <h2>🚫 Discontinue</h2>
+            <div class="warning-box"><strong>Important:</strong> Always create tickets to "Device Recovery" queue instead of "Discontinue/Temporary Discontinue" queue. Owner: Abul Kalam bhai.</div>
+            <ul class="process-list"><li>If a client wants to stop connection for some months & agrees to pay again, create ticket to "Device Recovery" and give a note that customer will back again.</li><li>We will <strong>NOT</strong> use "Discontinue/Temporary Discontinue" queue further.</li><li>For any CFB discontinue Issue, Owner: Lynette D. Costa.</li></ul>
+          </div>
+        </div>
+        <div class="process-sidebar">
+          <h3>📑 Quick Navigation</h3>
+          <nav class="sidebar-nav">
+            <a href="#proc-real-ip">Real IP</a>
+            <a href="#proc-migration">Package Migration</a>
+            <a href="#proc-info-change">Info/Owner Change</a>
+            <a href="#proc-link-shift">Link Shifting</a>
+            <a href="#proc-lan">LAN Support</a>
+            <a href="#proc-compensation">Compensation</a>
+            <a href="#proc-refund">Refund Request</a>
+            <a href="#proc-payment">Payment Update</a>
+            <a href="#proc-invoice">Invoice</a>
+            <a href="#proc-discontinue">Discontinue</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================== OFFERS PAGE ====================== -->
+    <div id="offers-page" class="page-content">
+      <div class="process-layout">
+        <div class="process-main">
+          <div class="highlight-box" style="background:linear-gradient(135deg,#fff1f2,#ffe4e6); border-left-color:#ef4444; font-size:1.2rem; text-align:center; border:2px solid #fecdd3;"><strong>🎯 Eligible Area: Dhaka, CTG & Cumilla</strong></div>
+          <div id="offer-churn" class="process-section">
+            <h2>♻️ Churn Offer</h2>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. What is churn? <span class="icon">+</span></button><div class="faq-answer">Churn is non paid customer from previous months. For example, Jan 24' to previous months clients are churn clients for Feb 24' month.</div></div>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. What are the offers available? <span class="icon">+</span></button><div class="faq-answer">Client can take any of our packages. Please note that, this package is for Dhaka, CTG & Comilla Clients.</div></div>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. What are the offers validity? <span class="icon">+</span></button><div class="faq-answer">There are no offer validity for this package, churn client can take this offer as long as they are churn.</div></div>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. If ONU is recovered, does client need to pay? <span class="icon">+</span></button><div class="faq-answer">If ONU is recovered by us within 3 months, we will re-activate the client by old ONU. But, if the time period is more than 3 months, then client needs to pay.</div></div>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. If ONU is lost by customer, does client need to pay? <span class="icon">+</span></button><div class="faq-answer">If ONU is lost by client, client needs to pay 1000TK.</div></div>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">Q. If Client moved to new location? Does client need to pay shifting charge? <span class="icon">+</span></button><div class="faq-answer"><ul class="process-list"><li>If client moved to new location but using more than 6 months, shifting charge is FREE.</li><li>If client moved to new location but using less than 6 months but paid for ONU 1000/-. Then consider shifting charge is FREE.</li><li>If client moved to new location & No ONU is available, kindly forward it to sales team</li></ul></div></div>
+            <h3>Churn Offer Details Table</h3>
+            <div class="table-responsive">
+              <table style="min-width:700px;">
+                <tr><th>Location</th><th>Device</th><th>Offer</th><th>Payable Amount</th><th>Decision</th></tr>
+                <tr><td>Same Location</td><td>Device Available</td><td>Applicable</td><td>Churn package price</td><td>Regular CB Process</td></tr>
+                <tr><td>Same Location</td><td>Device Not Available</td><td>Applicable</td><td>Churn package price + Device Price (1000)</td><td>Regular CB Process</td></tr>
+                <tr><td>Different Location (using 6 months+)</td><td>Device Available</td><td>Applicable</td><td>Churn package price</td><td>Regular CB Process</td></tr>
+                <tr><td>Different Location (using less 6 months)</td><td>Device Available</td><td>Applicable</td><td>Churn package price + Shifting Price (1000)</td><td>Regular CB Process</td></tr>
+                <tr><td>Different Location</td><td>Device Not Available</td><td>Not Applicable</td><td>New Sale</td><td>New Sale</td></tr>
+              </table>
+            </div>
+          </div>
+          <div id="offer-referral" class="process-section">
+            <h2>🤝 Referral Offer</h2>
+            <h3>Refer your friends & family</h3>
+            <div class="offer-box"><strong>For Dhaka & Chattogram:</strong> Referral bonus is two sided. Customer who refer he will get 500 Tk. and his friends/family will get 500 Tk. discount on Installation charge.<br><strong>For Cumilla:</strong> Referral bonus is one sided. Customer who refer he will get 500 tk on his carnival account on next month for successful refer but new customer will not get any discount on installation charge.</div>
+            <h4>Terms & Conditions:</h4>
+            <ul class="process-list"><li>User must refer friends through the Carnival website.</li><li>All friend referral need to be converted into successful sales within the current month.</li><li>User can avail reward in the form of cashback or next month's bill adjustment.</li><li>Up to 4 successful referral will get adjustment in their next month's bill adjustment.</li></ul>
+            <h3>Refer your Neighbor's</h3>
+            <div class="offer-box">Customer who refer he will get 500 tk and his neighbor will get 1000 tk discount in every new connection installation charge.</div>
+            <h4>Terms & Conditions:</h4>
+            <ul class="process-list"><li>User must refer neighbor through the Carnival website.</li><li>Referral must be in same building.</li><li>Referral need to be converted into successful sales within the current month.</li><li>User can avail reward in the form of cashback or next month's bill adjustment.</li></ul>
+          </div>
+          <div id="offer-cashback" class="process-section">
+            <h2>💰 Cashback Offer</h2>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">1. What is the Cashback Offer? <span class="icon">+</span></button><div class="faq-answer">This is a special offer for new connections. When a client signs up, they'll pay the installation fee and the regular package price for the first month. From second month to seventh month, clients will pay discounted price (discount 300 taka) based on their regular package price.</div></div>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">2. How does the discount work? <span class="icon">+</span></button><div class="faq-answer">From the 2nd to 7th month, clients receive a 300 Taka discount on their package price each month. This discount is available for six months total.</div></div>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">3. What are the monthly price with the Cashback Offer? <span class="icon">+</span></button><div class="faq-answer">Price vary by package. For example, 30 Mbps Unlimited Cashback package costs 1,299 Taka per month from the 2nd to the 7th month. Clients with other packages will pay a minimum amount based on their selected package (e.g., 1,299/1,699/2,199/2,599/3,199/4,299 Taka).</div></div>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">4. Are there additional charges for clients using Real IP? <span class="icon">+</span></button><div class="faq-answer">Yes, clients who choose Real IP will add an extra 299 Taka to their monthly package price.</div></div>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">5. What happens after the seventh month? <span class="icon">+</span></button><div class="faq-answer">After the 7th month, the client will pay the regular package price.</div></div>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">6. Who is eligible for this offer? <span class="icon">+</span></button><div class="faq-answer">This one-time offer is available to all new city clients with packages ranging from 30 Mbps to 100 Mbps.</div></div>
+            <div class="faq-item"><button class="faq-question" onclick="toggleFAQ(this)">7. How can clients make sure they receive the discount? <span class="icon">+</span></button><div class="faq-answer">To qualify for the discount each month, clients need to pay the minimum amount based on their package price (e.g., 1,299/1,699/2,199/2,599/3,199/4,299 Taka).</div></div>
+          </div>
+          <div id="offer-supersaver" class="process-section">
+            <h2>🚀 Super Saver Offer</h2>
+            <div class="highlight-box" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7); border-left-color:#22c55e; border:1px solid #bbf7d0;"><strong>Only for Dhaka and Chittagong.</strong><br>২ মাসের ফ্রি ইন্টারনেট, সাথে ৭২ হাজার টাকার হেলথ বেনিফিটস। বিশাল সেভিংস! 🤑</div>
+            <ul class="process-list" style="font-size:1.1rem; line-height:2.2; font-weight:500;">
+              <li>✅ 75/100/150/200 Mbps Super Fast Internet</li>
+              <li>✅ 50,000 Tk Health Cash-back*</li>
+              <li>✅ Unlimited Doctor Consultation</li>
+              <li>✅ Unlimited Follow-up Calls & Report Assessment</li>
+              <li>✅ 25% OFF on All diagnostic tests</li>
+              <li>✅ 10% OFF on All Imaging tests</li>
+              <li>✅ Free Home Sample Collections</li>
+              <li>👉 Yearly Payment with 0% EMI (9 partner banks)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="process-sidebar">
+          <h3>🎁 SPECIAL OFFER</h3>
+          <h4>ON THIS PAGE</h4>
+          <nav class="sidebar-nav">
+            <a href="#offer-churn">Churn Offer</a>
+            <a href="#offer-referral">Referral</a>
+            <a href="#offer-cashback">Cashback Offer</a>
+            <a href="#offer-supersaver">Super Saver</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================== CALCULATOR PAGE ====================== -->
+    <div id="calc-page" class="page-content">
+      <div class="section">
+        <h2>🛠️ ISP Management Tools</h2>
+        <div class="calc-grid">
+          <div class="calc-section">
+            <h3>💰 ১. প্রোরেটেড বিল</h3>
+            <label class="calc-label">প্যাকেজের দাম (TK):</label>
+            <input type="number" id="pkgPrice" placeholder="১২০০" class="calc-input">
+            <label class="calc-label">কানেকশন শুরুর তারিখ:</label>
+            <input type="date" id="startDate" class="calc-input">
+            <label class="calc-label">বিল সাইকেল শেষ হওয়ার তারিখ:</label>
+            <input type="date" id="endDate" class="calc-input">
+            <button onclick="calculateBill()" class="calc-btn">বিল হিসাব করুন</button>
+            <div id="billResult" class="calc-result" style="display:none;">
+              মোট দিন: <span id="totalDays">0</span> দিন<br>
+              পেয়েবল অ্যামাউন্ট: <span id="payableAmount">0</span> TK
+            </div>
+          </div>
+
+          <div class="calc-section basic-calc">
+            <h3>🧮 ২. সাধারণ ক্যালকুলেটর</h3>
+            <input type="text" id="calc-display" class="calc-input calc-display" disabled value="0">
+            <div class="calc-buttons">
+              <button onclick="clearCalc()" class="clear-btn">C</button>
+              <button onclick="appendChar('0')">0</button>
+              <button onclick="calculateResult()" class="eq-btn">=</button>
+              <button onclick="setOperator('+')" class="op-btn">+</button>
+              <button onclick="appendChar('7')">7</button>
+              <button onclick="appendChar('8')">8</button>
+              <button onclick="appendChar('9')">9</button>
+              <button onclick="setOperator('-')" class="op-btn">-</button>
+              <button onclick="appendChar('4')">4</button>
+              <button onclick="appendChar('5')">5</button>
+              <button onclick="appendChar('6')">6</button>
+              <button onclick="setOperator('*')" class="op-btn">×</button>
+              <button onclick="appendChar('1')">1</button>
+              <button onclick="appendChar('2')">2</button>
+              <button onclick="appendChar('3')">3</button>
+              <button onclick="setOperator('/')" class="op-btn">÷</button>
+            </div>
+          </div>
+
+          <div class="calc-section">
+            <h3>⏳ ৩. ডাউন ডিউরেশন</h3>
+            <label class="calc-label">Down Time (কখন বন্ধ হয়েছে):</label>
+            <input type="time" id="d2_down" class="calc-input">
+            <label class="calc-label">Up Time (কখন সচল হয়েছে):</label>
+            <input type="time" id="d2_up" class="calc-input">
+            <button onclick="calculateDuration()" class="calc-btn">Duration বের করুন</button>
+            <div id="durResult" class="calc-result" style="display:none;">
+              Down Duration: <span id="durOutput">00:00:00</span>
+            </div>
+          </div>
+
+          <div class="calc-section">
+            <h3>🚀 ৪. আপ টাইম (যোগফল)</h3>
+            <label class="calc-label">Down Time (কখন বন্ধ হয়েছে):</label>
+            <input type="time" id="d3_down" class="calc-input">
+            <label class="calc-label">Down Duration (কতক্ষণ বন্ধ ছিল - HH:MM):</label>
+            <input type="text" id="d3_duration" placeholder="05:28" class="calc-input">
+            <button onclick="calculateUpTime()" class="calc-btn">Up Time বের করুন</button>
+            <div id="upResult" class="calc-result" style="display:none;">
+              Up Time: <span id="upOutput">00:00:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================== TEAM AWESOME PAGE ====================== -->
+    <div id="team-page" class="page-content">
+      <div class="section">
+        <h2>🌟 Team Awesome</h2>
+        <p style="margin-bottom:20px;">আমাদের দক্ষ এবং অনুপ্রেরণাদায়ক টিম মেম্বারগণ</p>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="openTab(event, 'tab-group-photos')">Group Photos</button>
+          <button class="tab-btn" onclick="openTab(event, 'tab-ind-photos')">সবার আলাদা ছবি</button>
+        </div>
+        <div id="tab-group-photos" class="tab-content active">
+          <div class="team-group-grid">
+            <div class="team-group-card"><img src="https://via.placeholder.com/400x280?text=Group+Photo+1" alt="Carnival Team"><div class="caption">Carnival Contact Center Team 2024</div></div>
+            <div class="team-group-card"><img src="https://via.placeholder.com/400x280?text=Group+Photo+2" alt="C-Academy Team"><div class="caption">C-Academy Training Batch</div></div>
+            <div class="team-group-card"><img src="https://via.placeholder.com/400x280?text=Group+Photo+3" alt="Event Day"><div class="caption">Annual Picnic 2024</div></div>
+          </div>
+        </div>
+        <div id="tab-ind-photos" class="tab-content">
+          <div class="team-ind-grid">
+            <div class="team-ind-card"><img src="https://via.placeholder.com/150?text=Photo" alt="Biplab" class="team-ind-img"><h3>বিপ্লব কুমার</h3><p class="designation">Developer</p></div>
+            <div class="team-ind-card"><img src="https://via.placeholder.com/150?text=Photo" alt="Rakib" class="team-ind-img"><h3>রাকিব হাসান</h3><p class="designation">Team Leader</p></div>
+            <div class="team-ind-card"><img src="https://via.placeholder.com/150?text=Photo" alt="Farhana" class="team-ind-img"><h3>ফারহানা আক্তার</h3><p class="designation">CSO</p></div>
+            <div class="team-ind-card"><img src="https://via.placeholder.com/150?text=Photo" alt="Sakib" class="team-ind-img"><h3>সাকিব আলী</h3><p class="designation">Network Engineer</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.container -->
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Carnival Internet | Contact Center & C-Academy | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // পেজ নেভিগেশন (showPage)
+    // ==========================================
+    function showPage(pageId, clickedLink) {
+      // সব পেজ লুকানো
+      document.querySelectorAll('.page-content').forEach(function(page) {
+        page.classList.remove('active-page-content');
+      });
+      // ক্লিক করা পেজ দেখানো
+      var targetPage = document.getElementById(pageId);
+      if (targetPage) {
+        targetPage.classList.add('active-page-content');
+      }
+      // নেভ লিংক আপডেট
+      document.querySelectorAll('.nav a').forEach(function(link) {
+        link.classList.remove('active-page');
+      });
+      if (clickedLink) {
+        clickedLink.classList.add('active-page');
+      }
+      // উপরে স্ক্রল
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // ট্যাব ফাংশন (openTab)
+    // ==========================================
+    function openTab(event, tabId) {
+      // একই সেকশনের সব ট্যাব কন্টেন্ট লুকানো
+      var parentSection = event.currentTarget.closest('.section, .process-section');
+      if (!parentSection) {
+        parentSection = document.getElementById(tabId).parentElement;
+      }
+      var allContents = parentSection ? parentSection.querySelectorAll('.tab-content') : document.querySelectorAll('.tab-content');
+      allContents.forEach(function(tc) {
+        tc.classList.remove('active');
+      });
+      // একই সেকশনের সব ট্যাব বাটন থেকে active সরানো
+      var allBtns = parentSection ? parentSection.querySelectorAll('.tab-btn') : document.querySelectorAll('.tab-btn');
+      allBtns.forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      // ক্লিক করা ট্যাব এবং বাটন সক্রিয় করা
+      var targetTab = document.getElementById(tabId);
+      if (targetTab) {
+        targetTab.classList.add('active');
+      }
+      event.currentTarget.classList.add('active');
+    }
+
+    // ==========================================
+    // FAQ টগল (toggleFAQ)
+    // ==========================================
+    function toggleFAQ(btn) {
+      var item = btn.closest('.faq-item');
+      var isActive = item.classList.contains('active');
+      // একই পেজের সব FAQ বন্ধ করা
+      var parentPage = item.closest('.page-content, .process-section');
+      if (parentPage) {
+        parentPage.querySelectorAll('.faq-item.active').forEach(function(activeItem) {
+          if (activeItem !== item) {
+            activeItem.classList.remove('active');
+          }
+        });
+      }
+      // বর্তমান আইটেম টগল করা
+      item.classList.toggle('active', !isActive);
+    }
+
+    // ==========================================
+    // ১. প্রোরেটেড বিল ক্যালকুলেটর
+    // ==========================================
+    function calculateBill() {
+      var price = parseFloat(document.getElementById('pkgPrice').value);
+      var startStr = document.getElementById('startDate').value;
+      var endStr = document.getElementById('endDate').value;
+      if (!price || !startStr || !endStr) {
+        alert("দয়া করে সব তথ্য পূরণ করুন!");
+        return;
+      }
+      var start = new Date(startStr);
+      var end = new Date(endStr);
+      if (end <= start) {
+        alert("শেষ তারিখ অবশ্যই শুরুর তারিখের পরে হতে হবে!");
+        return;
+      }
+      var diffTime = Math.abs(end - start);
+      var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+      var payable = ((price / 30) * diffDays).toFixed(2);
+      document.getElementById('totalDays').innerText = diffDays;
+      document.getElementById('payableAmount').innerText = payable;
+      document.getElementById('billResult').style.display = 'block';
+    }
+
+    // ==========================================
+    // ২. সাধারণ ক্যালকুলেটর
+    // ==========================================
+    var calcDisplayEl = null;
+    var currentVal = '0';
+    var prevVal = '';
+    var operator = null;
+
+    window.addEventListener('DOMContentLoaded', function() {
+      calcDisplayEl = document.getElementById('calc-display');
+    });
+
+    function updateCalcDisplay() {
+      if (calcDisplayEl) calcDisplayEl.value = currentVal;
+    }
+
+    function appendChar(char) {
+      if (currentVal === '0' && char !== '.') {
+        currentVal = char;
+      } else {
+        currentVal += char;
+      }
+      updateCalcDisplay();
+    }
+
+    function clearCalc() {
+      currentVal = '0';
+      prevVal = '';
+      operator = null;
+      updateCalcDisplay();
+    }
+
+    function setOperator(op) {
+      if (currentVal === '') return;
+      if (prevVal !== '') {
+        calculateResult();
+      }
+      prevVal = currentVal;
+      operator = op;
+      currentVal = '0';
+    }
+
+    function calculateResult() {
+      if (!operator || prevVal === '') return;
+      var prev = parseFloat(prevVal);
+      var current = parseFloat(currentVal);
+      var result = 0;
+      switch (operator) {
+        case '+': result = prev + current; break;
+        case '-': result = prev - current; break;
+        case '*': result = prev * current; break;
+        case '/': result = current !== 0 ? prev / current : 'Error'; break;
+      }
+      currentVal = result.toString();
+      operator = null;
+      prevVal = '';
+      updateCalcDisplay();
+    }
+
+    // ==========================================
+    // ৩. ডাউন ডিউরেশন ক্যালকুলেটর
+    // ==========================================
+    function calculateDuration() {
+      var downTimeStr = document.getElementById('d2_down').value;
+      var upTimeStr = document.getElementById('d2_up').value;
+      if (!downTimeStr || !upTimeStr) {
+        alert("দয়া করে সময় দিন!");
+        return;
+      }
+      var dParts = downTimeStr.split(':').map(Number);
+      var uParts = upTimeStr.split(':').map(Number);
+      var downMins = dParts[0] * 60 + dParts[1];
+      var upMins = uParts[0] * 60 + uParts[1];
+      if (upMins < downMins) {
+        upMins += 24 * 60;
+      }
+      var diffMins = upMins - downMins;
+      var hours = Math.floor(diffMins / 60);
+      var mins = diffMins % 60;
+      var formatted = (hours < 10 ? '0' + hours : hours) + ":" + (mins < 10 ? '0' + mins : mins) + ":00";
+      document.getElementById('durOutput').innerText = formatted;
+      document.getElementById('durResult').style.display = 'block';
+    }
+
+    // ==========================================
+    // ৪. আপ টাইম ক্যালকুলেটর
+    // ==========================================
+    function calculateUpTime() {
+      var downTimeStr = document.getElementById('d3_down').value;
+      var durationStr = document.getElementById('d3_duration').value;
+      if (!downTimeStr || !durationStr) {
+        alert("দয়া করে সময় ও ডিউরেশন দিন!");
+        return;
+      }
+      var dParts = downTimeStr.split(':').map(Number);
+      var durParts = durationStr.split(':').map(Number);
+      var durH = durParts[0] || 0;
+      var durM = durParts.length > 1 ? (durParts[1] || 0) : 0;
+      var totalDownMins = dParts[0] * 60 + dParts[1];
+      var totalDurMins = durH * 60 + durM;
+      var upTimeMins = (totalDownMins + totalDurMins) % (24 * 60);
+      var upH = Math.floor(upTimeMins / 60);
+      var upM = upTimeMins % 60;
+      var formattedTime = (upH < 10 ? '0' + upH : upH) + ":" + (upM < 10 ? '0' + upM : upM) + ":00";
+      document.getElementById('upOutput').innerText = formattedTime;
+      document.getElementById('upResult').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
